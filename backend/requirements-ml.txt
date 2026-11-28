@@ -1,0 +1,10 @@
+# Optional heavy ML/vector dependencies (install separately if needed)
+numpy
+scikit-learn
+sentence-transformers
+transformers
+torch
+faiss-cpu>=1.7.4
+chromadb>=0.4.0
+celery
+sentry-sdk[fastapi]
