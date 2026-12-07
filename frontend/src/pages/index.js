@@ -1,202 +1,107 @@
-"use client";
+import Head from "next/head";
+import Link from "next/link";
+import { ArrowUpRight, Bot, Compass, Globe2, LockKeyhole, Search, ShieldCheck, Sparkles, Zap } from "lucide-react";
 
-/**
- * frontend/src/app/page.js
- *
- * Main chat workspace for ZentraX AI — composes Navbar, Sidebar, and
- * ChatBox into a single full-viewport layout.
- *
- * Assumes the Next.js App Router (Navbar.jsx uses `usePathname` from
- * `next/navigation`, which is App Router-only). If this project uses the
- * Pages Router instead, swap that hook out for `useRouter` from
- * `next/router` inside Navbar.jsx and drop this file in as
- * `frontend/src/pages/index.js` unchanged otherwise.
- *
- * Layout
- * ------
- *   ┌───────────┬───────────────────────────────┐
- *   │           │            Navbar              │
- *   │  Sidebar  ├───────────────────────────────┤
- *   │  (rail)   │                                │
- *   │           │            ChatBox             │
- *   │           │                                │
- *   └───────────┴───────────────────────────────┘
- * Sidebar is a persistent rail on desktop (collapsible) and an off-canvas
- * drawer on mobile — that open/close state is self-contained inside
- * Sidebar.jsx. This page owns the *desktop* collapse state so it can react
- * to viewport size, which is the "layout responsiveness" concern that
- * actually needs to live above the component.
- */
-
-import { useEffect, useState } from "react";
-import { Settings, Wrench } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Sidebar from "@/components/Sidebar";
-import ChatBox from "@/components/ChatBox";
-
-const NAV_LINKS = [
-  { href: "/", label: "Chat" },
-  { href: "/tools", label: "Tools" },
-  { href: "/docs", label: "Docs" },
+const features = [
+  {
+    name: "ZentraX Browser",
+    eyebrow: "PRIVATE BROWSING",
+    description: "Explore the web with privacy and security built into the experience.",
+    icon: Compass,
+    tone: "blue",
+    status: "IN DEVELOPMENT",
+    href: null,
+  },
+  {
+    name: "ZentraX Security",
+    eyebrow: "ZERO TRUST PROTECTION",
+    description: "A central place for identity, access, threat awareness and protection.",
+    icon: ShieldCheck,
+    tone: "violet",
+    status: "IN DEVELOPMENT",
+    href: null,
+  },
+  {
+    name: "ZentraX Assistant",
+    eyebrow: "INTELLIGENT ASSISTANCE",
+    description: "Work through questions, ideas and research with your AI assistant.",
+    icon: Bot,
+    tone: "cyan",
+    status: "OPEN ASSISTANT",
+    href: "/app",
+  },
+  {
+    name: "ZentraX Search",
+    eyebrow: "AI-POWERED DISCOVERY",
+    description: "Find information through a focused, privacy-conscious search experience.",
+    icon: Search,
+    tone: "blue",
+    status: "IN DEVELOPMENT",
+    href: null,
+  },
 ];
-
-const INITIAL_CHATS = [
-  { id: "chat-1", title: "Onboarding walkthrough" },
-  { id: "chat-2", title: "API integration questions" },
-  { id: "chat-3", title: "Privacy policy draft" },
-];
-
-const INITIAL_MESSAGES = {
-  "chat-1": [
-    {
-      id: "m1",
-      role: "assistant",
-      content: "Welcome to ZentraX AI. Ask me anything — this session is end-to-end encrypted.",
-      timestamp: "9:00 AM",
-    },
-  ],
-  "chat-2": [],
-  "chat-3": [],
-};
-
-const TOOLS = [
-  { id: "tool-search", label: "Web search", icon: Wrench },
-  { id: "tool-files", label: "File analysis", icon: Wrench },
-];
-
-const CURRENT_USER = {
-  name: "Jordan Alvarez",
-  email: "jordan@zentrax.ai",
-  initials: "JA",
-};
-
-// Desktop sidebar auto-collapses below this viewport width (px).
-const COLLAPSE_BREAKPOINT = 1280;
-
-/**
- * Integration point: replace this with a real call to your FastAPI
- * gateway, e.g. POST /api/chat with { chatId, message }, and stream or
- * await the assistant's reply.
- */
-async function sendMessageToApi(chatId, message) {
-  await new Promise((resolve) => setTimeout(resolve, 900));
-  return {
-    id: `${chatId}-${Date.now()}`,
-    role: "assistant",
-    content: `Got it — here's a placeholder reply to: "${message}"`,
-    timestamp: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-  };
-}
 
 export default function HomePage() {
-  const [chats] = useState(INITIAL_CHATS);
-  const [activeChatId, setActiveChatId] = useState(INITIAL_CHATS[0].id);
-  const [messagesByChat, setMessagesByChat] = useState(INITIAL_MESSAGES);
-  const [isLoading, setIsLoading] = useState(false);
-  const [activeToolId, setActiveToolId] = useState(null);
-
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-
-  // Auto-collapse the desktop sidebar rail on narrower viewports; the user
-  // can still manually expand it afterward via Sidebar's own toggle.
-  useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${COLLAPSE_BREAKPOINT}px)`);
-    const applyBreakpoint = (e) => setSidebarCollapsed(e.matches);
-
-    applyBreakpoint(mql);
-    mql.addEventListener("change", applyBreakpoint);
-    return () => mql.removeEventListener("change", applyBreakpoint);
-  }, []);
-
-  const activeMessages = messagesByChat[activeChatId] ?? [];
-
-  const handleNewChat = () => {
-    // Integration point: create a new chat via your backend, then switch
-    // `activeChatId` to the newly created id once it's returned.
-    console.log("New chat requested");
-  };
-
-  const handleSelectChat = (chatId) => {
-    setActiveChatId(chatId);
-  };
-
-  const handleSelectTool = (toolId) => {
-    setActiveToolId((current) => (current === toolId ? null : toolId));
-  };
-
-  const handleSendMessage = async (text) => {
-    const userMessage = {
-      id: `${activeChatId}-${Date.now()}-user`,
-      role: "user",
-      content: text,
-      timestamp: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-    };
-
-    setMessagesByChat((prev) => ({
-      ...prev,
-      [activeChatId]: [...(prev[activeChatId] ?? []), userMessage],
-    }));
-    setIsLoading(true);
-
-    try {
-      const assistantMessage = await sendMessageToApi(activeChatId, text);
-      setMessagesByChat((prev) => ({
-        ...prev,
-        [activeChatId]: [...(prev[activeChatId] ?? []), assistantMessage],
-      }));
-    } catch (error) {
-      console.error("Failed to get a response", error);
-      setMessagesByChat((prev) => ({
-        ...prev,
-        [activeChatId]: [
-          ...(prev[activeChatId] ?? []),
-          {
-            id: `${activeChatId}-${Date.now()}-error`,
-            role: "assistant",
-            content: "Something went wrong reaching ZentraX. Please try again.",
-          },
-        ],
-      }));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   return (
-    <div className="flex h-screen min-h-0 w-full overflow-hidden bg-[#0B0E14]">
-      <Sidebar
-        chats={chats}
-        activeChatId={activeChatId}
-        onSelectChat={handleSelectChat}
-        onNewChat={handleNewChat}
-        tools={TOOLS}
-        activeToolId={activeToolId}
-        onSelectTool={handleSelectTool}
-        onOpenSettings={() => console.log("Open settings")}
-        user={CURRENT_USER}
-        encryptionActive
-        collapsed={sidebarCollapsed}
-        onCollapsedChange={setSidebarCollapsed}
-      />
+    <>
+      <Head>
+        <title>ZentraX AI — Secure. Intelligent. Sovereign.</title>
+        <meta name="description" content="The sovereign intelligence layer for autonomous enterprise AI." />
+        <meta name="theme-color" content="#050b1b" />
+      </Head>
+      <div className="zx-shell">
+        <header className="zx-topbar">
+          <Link href="/" className="zx-brand" aria-label="ZentraX AI home">
+            <span className="zx-brand-mark"><span>ZX</span><i /></span>
+            <span className="zx-brand-name">ZentraX <b>AI</b></span>
+          </Link>
+          <div className="zx-top-actions">
+            <span className="zx-private"><LockKeyhole size={14} /> Privacy-first platform</span>
+            <span className="zx-avatar">ZX</span>
+          </div>
+        </header>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Navbar
-          links={NAV_LINKS}
-          encryptionActive
-          user={CURRENT_USER}
-          onOpenSettings={() => console.log("Open settings")}
-          onLogout={() => console.log("Log out")}
-        />
+        <main className="zx-main">
+          <section className="zx-hero">
+            <div className="zx-hero-copy">
+              <div className="zx-kicker"><span /> SECURE · INTELLIGENT · SOVEREIGN</div>
+              <h1>Your intelligence.<br /><em>Under your control.</em></h1>
+              <p>One connected ecosystem for AI, cybersecurity, private browsing and intelligent search.</p>
+              <div className="zx-hero-meta"><span><ShieldCheck size={15} /> Security-led design</span><span><Globe2 size={15} /> Built for a connected world</span></div>
+            </div>
+            <div className="zx-orbit-art" aria-hidden="true">
+              <div className="zx-orbit zx-orbit-one" /><div className="zx-orbit zx-orbit-two" />
+              <div className="zx-core"><div className="zx-core-brain"><Sparkles size={47} strokeWidth={1.25} /></div><ShieldCheck className="zx-core-shield" size={58} strokeWidth={1.35} /></div>
+              <span className="zx-node zx-node-a" /><span className="zx-node zx-node-b" /><span className="zx-node zx-node-c" />
+            </div>
+          </section>
 
-        <main className="min-h-0 flex-1">
-          <ChatBox
-            messages={activeMessages}
-            onSendMessage={handleSendMessage}
-            isLoading={isLoading}
-            encryptionActive
-          />
+          <section className="zx-section-head">
+            <div><div className="zx-section-label">THE ZENTRAX ECOSYSTEM</div><h2>Four powerful experiences. One secure platform.</h2></div>
+            <span className="zx-count">01 <i>/</i> 04</span>
+          </section>
+
+          <section className="zx-feature-grid" aria-label="ZentraX AI features">
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+              const content = <>
+                <div className="zx-card-top"><span className={`zx-feature-icon ${feature.tone}`}><Icon size={25} strokeWidth={1.7} /></span><span className="zx-card-index">0{index + 1}</span></div>
+                <div className="zx-card-body"><div className="zx-eyebrow">{feature.eyebrow}</div><h3>{feature.name}</h3><p>{feature.description}</p></div>
+                <div className="zx-card-bottom"><span className={feature.href ? "zx-status zx-status-live" : "zx-status"}><i />{feature.status}</span><span className="zx-card-arrow"><ArrowUpRight size={19} /></span></div>
+                <div className="zx-card-glow" />
+              </>;
+              return feature.href ? <Link href={feature.href} className={`zx-feature-card ${feature.tone}`} key={feature.name}>{content}</Link> : <article className={`zx-feature-card ${feature.tone}`} key={feature.name} aria-label={`${feature.name}, in development`}>{content}</article>;
+            })}
+          </section>
+
+          <section className="zx-security-strip">
+            <div className="zx-strip-icon"><LockKeyhole size={21} /></div>
+            <div><strong>Security governs every technology.</strong><p>No technology operates beyond security.</p></div>
+            <div className="zx-strip-right"><Zap size={16} /> ZERO TRUST PRINCIPLES</div>
+          </section>
+          <footer className="zx-footer"><span>© {new Date().getFullYear()} ZentraX AI</span><span>Building a safer intelligent world</span></footer>
         </main>
       </div>
-    </div>
+    </>
   );
 }
