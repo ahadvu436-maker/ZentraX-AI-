@@ -66,8 +66,8 @@ const TOOLS = [
 
 const CURRENT_USER = {
   name: "Ahad vuiya",
-  email: "jordan@zentrax.ai",
-  initials: "JA",
+  email: "ahad@zentrax.ai",
+  initials: "AV",
 };
 
 // Desktop sidebar auto-collapses below this viewport width (px).
