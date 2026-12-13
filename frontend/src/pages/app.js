@@ -65,7 +65,7 @@ const TOOLS = [
 ];
 
 const CURRENT_USER = {
-  name: "Jordan Alvarez",
+  name: "Ahad vuiya",
   email: "jordan@zentrax.ai",
   initials: "JA",
 };
