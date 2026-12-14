@@ -1,106 +1,402 @@
+imimport { useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
-import { ArrowUpRight, Bot, Compass, Globe2, LockKeyhole, Search, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  Bot,
+  Compass,
+  Globe2,
+  House,
+  Info,
+  Menu,
+  Play,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  User,
+  X,
+} from "lucide-react";
+import { HeroBrainCore, ZentraxLogoMark } from "@/components/visuals/ZentraxVisuals";
 
 const features = [
   {
+    id: "browser",
+    number: "01 / 04",
     name: "ZentraX Browser",
     eyebrow: "PRIVATE BROWSING",
-    description: "Explore the web with privacy and security built into the experience.",
-    icon: Compass,
-    tone: "blue",
-    status: "IN DEVELOPMENT",
-    href: null,
-  },
-  {
-    name: "ZentraX Security",
-    eyebrow: "ZERO TRUST PROTECTION",
-    description: "A central place for identity, access, threat awareness and protection.",
-    icon: ShieldCheck,
+    description: "Explore the web with privacy and security built in.",
+    icon: Globe2,
     tone: "violet",
     status: "IN DEVELOPMENT",
-    href: null,
+    href: "#browser",
   },
   {
+    id: "security",
+    number: "02 / 04",
+    name: "ZentraX Security",
+    eyebrow: "ZERO TRUST PROTECTION",
+    description: "Identity, access, threat awareness and protection.",
+    icon: ShieldCheck,
+    tone: "blue",
+    status: "IN DEVELOPMENT",
+    href: "#security",
+  },
+  {
+    id: "assistant",
+    number: "03 / 04",
     name: "ZentraX Assistant",
     eyebrow: "INTELLIGENT ASSISTANCE",
-    description: "Work through questions, ideas and research with your AI assistant.",
+    description: "Work through questions, ideas and research with AI.",
     icon: Bot,
-    tone: "cyan",
+    tone: "gold",
     status: "OPEN ASSISTANT",
     href: "/app",
   },
   {
+    id: "search",
+    number: "04 / 04",
     name: "ZentraX Search",
     eyebrow: "AI-POWERED DISCOVERY",
-    description: "Find information through a focused, privacy-conscious search experience.",
+    description: "Find information with privacy-conscious search.",
     icon: Search,
-    tone: "blue",
+    tone: "green",
     status: "IN DEVELOPMENT",
-    href: null,
+    href: "#search",
   },
 ];
 
 export default function HomePage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
+
   return (
     <>
       <Head>
         <title>ZentraX AI — Secure. Intelligent. Sovereign.</title>
-        <meta name="description" content="The sovereign intelligence layer for autonomous enterprise AI." />
-        <meta name="theme-color" content="#050b1b" />
+        <meta
+          name="description"
+          content="One connected ecosystem for AI, cybersecurity, private browsing and intelligent search."
+        />
+        <meta name="theme-color" content="#030711" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
+
       <div className="zx-shell">
         <header className="zx-topbar">
-          <Link href="/" className="zx-brand" aria-label="ZentraX AI home">
-            <span className="zx-brand-mark"><span>ZX</span><i /></span>
-            <span className="zx-brand-name">ZentraX <b>AI</b></span>
-          </Link>
-          <div className="zx-top-actions">
-            <span className="zx-private"><LockKeyhole size={14} /> Privacy-first platform</span>
-            <span className="zx-avatar">ZX</span>
+          <div className="zx-brand-group">
+            <Link href="/" className="zx-brand" aria-label="ZentraX AI home">
+              <ZentraxLogoMark size={48} />
+              <span className="zx-brand-name">
+                ZentraX <b>AI</b>
+              </span>
+            </Link>
+            <span className="zx-brand-divider" aria-hidden="true" />
+          </div>
+
+          <nav className="zx-nav" aria-label="Main navigation">
+            <Link className="active" href="/">
+              <House size={16} />
+              Home
+            </Link>
+            <a href="#browser">
+              <Globe2 size={16} />
+              Browser
+            </a>
+            <a href="#security">
+              <ShieldCheck size={16} />
+              Security
+            </a>
+            <a href="#search">
+              <Search size={16} />
+              Search
+            </a>
+            <a href="#about">
+              <Info size={16} />
+              About
+            </a>
+          </nav>
+
+          <div className="zx-topbar-actions">
+            <Link href="/app" className="zx-get-started">
+              Get Started <ArrowRight size={16} />
+            </Link>
+            <button
+              type="button"
+              className="zx-mobile-menu-btn"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </header>
+
+        {mobileMenuOpen && (
+          <div className="zx-mobile-drawer">
+            <nav aria-label="Mobile navigation">
+              <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                <House size={16} /> Home
+              </Link>
+              <a href="#browser" onClick={() => setMobileMenuOpen(false)}>
+                <Globe2 size={16} /> Browser
+              </a>
+              <a href="#security" onClick={() => setMobileMenuOpen(false)}>
+                <ShieldCheck size={16} /> Security
+              </a>
+              <a href="#search" onClick={() => setMobileMenuOpen(false)}>
+                <Search size={16} /> Search
+              </a>
+              <a href="#about" onClick={() => setMobileMenuOpen(false)}>
+                <Info size={16} /> About
+              </a>
+              <Link
+                href="/app"
+                className="zx-drawer-cta"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Open ZentraX Assistant <ArrowRight size={16} />
+              </Link>
+            </nav>
+          </div>
+        )}
 
         <main className="zx-main">
           <section className="zx-hero">
             <div className="zx-hero-copy">
-              <div className="zx-kicker"><span /> SECURE · INTELLIGENT · SOVEREIGN</div>
-              <h1>Your intelligence.<br /><em>Under your control.</em></h1>
-              <p>One connected ecosystem for AI, cybersecurity, private browsing and intelligent search.</p>
-              <div className="zx-hero-meta"><span><ShieldCheck size={15} /> Security-led design</span><span><Globe2 size={15} /> Built for a connected world</span></div>
+              <div className="zx-privacy-pill">
+                <ShieldCheck size={16} />
+                <span>Privacy-first platform</span>
+              </div>
+
+              <h1>
+                Your intelligence.
+                <br />
+                <em>Under your control.</em>
+              </h1>
+
+              <p>
+                One connected ecosystem for AI, cybersecurity, private browsing
+                and intelligent search.
+              </p>
+
+              <div className="zx-hero-actions">
+                <Link href="/app" className="zx-primary-btn">
+                  Explore ZentraX <ArrowRight size={17} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setDemoModalOpen(true)}
+                  className="zx-secondary-btn"
+                >
+                  <span className="zx-play-ring">
+                    <Play size={10} fill="currentColor" />
+                  </span>
+                  Watch Demo
+                </button>
+              </div>
             </div>
-            <div className="zx-orbit-art" aria-hidden="true">
-              <div className="zx-orbit zx-orbit-one" /><div className="zx-orbit zx-orbit-two" />
-              <div className="zx-core"><div className="zx-core-brain"><Sparkles size={47} strokeWidth={1.25} /></div><ShieldCheck className="zx-core-shield" size={58} strokeWidth={1.35} /></div>
-              <span className="zx-node zx-node-a" /><span className="zx-node zx-node-b" /><span className="zx-node zx-node-c" />
-            </div>
+
+            <HeroBrainCore />
           </section>
 
-          <section className="zx-section-head">
-            <div><div className="zx-section-label">THE ZENTRAX ECOSYSTEM</div><h2>Four powerful experiences. One secure platform.</h2></div>
-            <span className="zx-count">01 <i>/</i> 04</span>
+          <div className="zx-value-line">
+            <span className="zx-line-wing left" />
+            <div className="zx-value-pill">
+              SECURE <i>•</i> INTELLIGENT <i>•</i> SOVEREIGN
+            </div>
+            <span className="zx-line-wing right" />
+          </div>
+
+          <section className="zx-section-head" id="ecosystem">
+            <div className="zx-section-eyebrow">
+              <span className="zx-dot-line left" />
+              <span>THE ZENTRAX ECOSYSTEM</span>
+              <span className="zx-dot-line right" />
+            </div>
+            <h2>
+              Four powerful experiences. <em>One secure platform.</em>
+            </h2>
           </section>
 
           <section className="zx-feature-grid" aria-label="ZentraX AI features">
-            {features.map((feature, index) => {
+            {features.map((feature) => {
               const Icon = feature.icon;
-              const content = <>
-                <div className="zx-card-top"><span className={`zx-feature-icon ${feature.tone}`}><Icon size={25} strokeWidth={1.7} /></span><span className="zx-card-index">0{index + 1}</span></div>
-                <div className="zx-card-body"><div className="zx-eyebrow">{feature.eyebrow}</div><h3>{feature.name}</h3><p>{feature.description}</p></div>
-                <div className="zx-card-bottom"><span className={feature.href ? "zx-status zx-status-live" : "zx-status"}><i />{feature.status}</span><span className="zx-card-arrow"><ArrowUpRight size={19} /></span></div>
-                <div className="zx-card-glow" />
-              </>;
-              return feature.href ? <Link href={feature.href} className={`zx-feature-card ${feature.tone}`} key={feature.name}>{content}</Link> : <article className={`zx-feature-card ${feature.tone}`} key={feature.name} aria-label={`${feature.name}, in development`}>{content}</article>;
+              const isLive = feature.tone === "gold";
+              const cardContent = (
+                <>
+                  <div className="zx-card-row">
+                    <div className="zx-feature-icon">
+                      <Icon size={28} strokeWidth={1.6} />
+                    </div>
+                    <div className="zx-card-content">
+                      <div className="zx-card-index">
+                        <b>{feature.number.split("/")[0].trim()}</b> /{" "}
+                        {feature.number.split("/")[1].trim()}
+                      </div>
+                      <h3>{feature.name}</h3>
+                      <p>{feature.description}</p>
+                    </div>
+                  </div>
+                  <div className="zx-card-bottom">
+                    <span className={isLive ? "zx-status live" : "zx-status"}>
+                      {!isLive && <i className="zx-status-dot" />}
+                      {feature.status}
+                    </span>
+                    <span className="zx-card-arrow">
+                      <ArrowRight size={16} />
+                    </span>
+                  </div>
+                </>
+              );
+
+              return feature.href === "/app" ? (
+                <Link
+                  href={feature.href}
+                  id={feature.id}
+                  className={`zx-feature-card ${feature.tone}`}
+                  key={feature.name}
+                >
+                  {cardContent}
+                </Link>
+              ) : (
+                <a
+                  href={feature.href}
+                  id={feature.id}
+                  className={`zx-feature-card ${feature.tone}`}
+                  key={feature.name}
+                >
+                  {cardContent}
+                </a>
+              );
             })}
           </section>
 
-          <section className="zx-security-strip">
-            <div className="zx-strip-icon"><LockKeyhole size={21} /></div>
-            <div><strong>Security governs every technology.</strong><p>No technology operates beyond security.</p></div>
-            <div className="zx-strip-right"><Zap size={16} /> ZERO TRUST PRINCIPLES</div>
-          </section>
-          <footer className="zx-footer"><span>© {new Date().getFullYear()} ZentraX AI</span><span>Building a safer intelligent world</span></footer>
+          <footer className="zx-bottom-bar" id="about">
+            <div className="zx-bottom-left">
+              <span className="zx-shield-badge">
+                <ShieldCheck size={18} />
+              </span>
+              <p>
+                <strong>Security governs every technology.</strong> No
+                technology operates beyond security.
+              </p>
+            </div>
+
+            <span className="zx-bottom-sep" aria-hidden="true" />
+
+            <div className="zx-bottom-center">
+              © {new Date().getFullYear()} ZentraX AI &nbsp; Building a safer
+              intelligent world
+            </div>
+
+            <div className="zx-bottom-right">
+              <span className="zx-cyber-trace" aria-hidden="true" />
+              <strong>
+                ZentraX AI — Secure. Intelligent. <em>Sovereign.</em>
+              </strong>
+            </div>
+          </footer>
         </main>
+
+        {/* Mobile Bottom Navigation Dock */}
+        <nav className="zx-mobile-dock" aria-label="Mobile quick dock">
+          <Link href="/" className="active">
+            <House size={18} />
+            <span>Home</span>
+          </Link>
+          <a href="#browser">
+            <Globe2 size={18} />
+            <span>Browser</span>
+          </a>
+          <Link href="/app" className="zx-dock-center" aria-label="ZentraX AI Core">
+            <span>ZX</span>
+          </Link>
+          <a href="#security">
+            <ShieldCheck size={18} />
+            <span>Security</span>
+          </a>
+          <Link href="/login">
+            <User size={18} />
+            <span>Profile</span>
+          </Link>
+        </nav>
+
+        {/* Watch Demo Interactive Modal */}
+        {demoModalOpen && (
+          <div
+            className="zx-modal-backdrop"
+            onClick={() => setDemoModalOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="ZentraX Ecosystem Overview"
+          >
+            <div
+              className="zx-modal-card"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="zx-modal-head">
+                <div className="flex items-center gap-2.5">
+                  <ZentraxLogoMark size={34} />
+                  <div>
+                    <h3>ZentraX Sovereign Ecosystem</h3>
+                    <p>Zero Trust AI Architecture Preview</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDemoModalOpen(false)}
+                  aria-label="Close modal"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="zx-modal-body">
+                <div className="zx-modal-grid">
+                  <div className="zx-modal-item">
+                    <Sparkles size={18} className="text-amber-400" />
+                    <div>
+                      <strong>ZentraX Assistant (Live)</strong>
+                      <p>
+                        Encrypted multi-agent reasoning & research workspace
+                        connected to your intelligence gateway.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="zx-modal-item">
+                    <ShieldCheck size={18} className="text-sky-400" />
+                    <div>
+                      <strong>Zero Trust Security Layer</strong>
+                      <p>
+                        Continuous identity verification, anti-tracking, and
+                        end-to-end encrypted sessions.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="zx-modal-item">
+                    <Compass size={18} className="text-purple-400" />
+                    <div>
+                      <strong>Private Browser & Sovereign Search</strong>
+                      <p>
+                        Zero fingerprinting and privacy-conscious AI discovery
+                        in active development.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="zx-modal-actions">
+                  <Link
+                    href="/app"
+                    className="zx-primary-btn"
+                    onClick={() => setDemoModalOpen(false)}
+                  >
+                    Launch ZentraX Assistant <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
