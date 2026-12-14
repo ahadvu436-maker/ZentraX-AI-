@@ -26,22 +26,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
+import { login } from "@/services/api";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-/**
- * Integration point: replace with a real call to your FastAPI auth
- * endpoint, e.g. POST /api/auth/login with { email, password }.
- */
-async function loginUser({ email, password }) {
-  await new Promise((resolve) => setTimeout(resolve, 900));
-  if (password.length < 8) {
-    const error = new Error("Incorrect email or password.");
-    error.code = "INVALID_CREDENTIALS";
-    throw error;
-  }
-  return { token: "placeholder-session-token" };
-}
 
 function FieldError({ message }) {
   if (!message) return null;
@@ -98,8 +85,8 @@ export default function LoginPage() {
     setIsSubmitting(true);
     setServerError("");
     try {
-      await loginUser(values);
-      router.push("/");
+      await login(values);
+      router.push("/app");
     } catch (error) {
       setServerError(error.message || "Something went wrong. Please try again.");
     } finally {
@@ -179,12 +166,7 @@ export default function LoginPage() {
                 <label htmlFor="password" className="block text-xs font-medium text-slate-400">
                   Password
                 </label>
-                <Link
-                  href="/forgot-password"
-                  className="text-xs text-slate-500 transition-colors duration-150 hover:text-indigo-300"
-                >
-                  Forgot password?
-                </Link>
+                <span className="text-xs text-slate-600">Use your registered account</span>
               </div>
               <div className="relative">
                 <input
